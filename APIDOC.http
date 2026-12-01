@@ -86,7 +86,7 @@ Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
 
 #api call for list specific  course
 ###
-GET http://127.0.0.1:8000/courses/2/
+GET http://127.0.0.1:8000/courses/1/
 Accept: application/json
 Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
 
@@ -123,8 +123,8 @@ Content-Type: application/json
 Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
 
 {
-    "title": "Object-Oriented Programming in Python",
-    "description": "Topics include classes, objects, constructors, the __init__() method, instance variables, methods, inheritance, polymorphism, encapsulation, and abstraction. Students will practise creating classes and objects and implementing OOP concepts through practical Python programs."
+    "title": "Control Flow in Python",
+    "description": "Learn about conditional statements, if, elif, else, for loops, while loops, break, continue, and pass statements."
 }
 
 #api call for retrieve module
@@ -142,7 +142,7 @@ Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
 {
   "id": 1,
   "title": "Introduction to Python",
-  "description": "Python installation, variables, data types, operators, conditional statements, loops, and basic input and output operations. By the end of this module, students will understand the basic concepts of Python and be able to write simple Python programs.",
+  "description": "Python installation, variables, data types, operators, conditional statements, loops, and basic input and output operations. By the end of this module, students will understand the basic concepts of Python and be able to write simple Python programs",
   "module_number": 1,
   "created_at": "2026-11-25T05:33:33.744330Z",
   "updated_at": "2026-11-25T05:33:33.744382Z",
@@ -152,5 +152,50 @@ Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
 #api call for delete module
 ###
 DELETE http://127.0.0.1:8000/modules/delete/4/
+Accept: application/json
+Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
+
+#==================lesson endpoints========================
+#api call for create lesson
+###
+POST http://127.0.0.1:8000/lessons/module/1/lesson/
+Content-Type: application/json
+Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
+
+{
+    "title": "Installing Python",
+    "description": "Learn how to download and install Python on your computer and set up the development environment.",
+    "video_url": "https://youtu.be/C3bOxcILGu4?si=PpeCEuqOgV4r_0Iw",
+    "duration": 4
+}
+
+
+#api call for retrieve lesson
+###
+GET http://127.0.0.1:8000/lessons/3/
+Accept: application/json
+Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
+
+#api call for update lesson
+###
+PUT http://127.0.0.1:8000/lessons/3/update/
+Content-Type: application/json
+Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
+
+{
+  "id": 2,
+  "title": "Installing Python",
+  "description": "Learn how to download and install Python on your computer and set up the development environment.",
+  "order": 2,
+  "video_url": "https://youtu.be/C3bOxcILGu4?si=PpeCEuqOgV4r_0Iw",
+  "duration": 4,
+  "created_at": "2026-11-29T18:38:28.006558Z",
+  "updated_at": "2026-11-29T18:38:28.006580Z",
+  "module": 1
+}
+
+#api call for delete lesson
+###
+DELETE http://127.0.0.1:8000/lessons/2/delete/
 Accept: application/json
 Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0

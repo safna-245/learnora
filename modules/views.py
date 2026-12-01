@@ -53,7 +53,7 @@ class ModuleUpdateView(UpdateAPIView):
 
     authentication_classes = [authentication.TokenAuthentication]
 
-    permission_classes = [IsCourseOwner]
+    permission_classes = [permissions.IsAuthenticated,IsCourseOwner]
 
     serializer_class = ModuleSerializer
 

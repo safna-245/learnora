@@ -48,7 +48,8 @@ INSTALLED_APPS = [
     'accounts',
     'rest_framework.authtoken',
     'curriculum',
-    'modules'
+    'modules',
+    'chapters'
 ]
 
 MIDDLEWARE = [
