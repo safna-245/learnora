@@ -11,3 +11,11 @@ class IsTrainerUser(BasePermission):
         else:
 
             return False
+
+class IsStudentUser(BasePermission):
+
+    def has_permission(self, request, view):
+        if request.user.role == "student":
+            return True
+        else:
+            return False

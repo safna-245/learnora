@@ -53,12 +53,14 @@ POST http://127.0.0.1:8000/accounts/token/
 Content-Type: application/json
 
 {
-    "username":"trainer3",
+    "username":"student1",
     "password":"password@123"
 }
 #trainer1 79a65133a8a1a69cd95389a3f641047a41ccd7b0
 #trainer2 a3fa889c00f345a80841c63f727c8988a6f5b4fa
 #trainer3 6bdef14e84b4877bec3aa79116cff82d56fb4f43
+
+#student1 6a17f9c09172dd2811d79006e275c7d2a2d962c3
 
 # ===============course endpoints===========================
 #api call for add course
@@ -129,23 +131,24 @@ Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
 
 #api call for retrieve module
 ###
-GET http://127.0.0.1:8000/modules/1/
+GET http://127.0.0.1:8000/modules/2/
 Accept: application/json
 Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
 
 #api call for update module
 ###
-PUT http://127.0.0.1:8000/modules/update/1/
+PUT http://127.0.0.1:8000/modules/update/2/
 Content-Type: application/json
 Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
 
 {
-  "id": 1,
-  "title": "Introduction to Python",
-  "description": "Python installation, variables, data types, operators, conditional statements, loops, and basic input and output operations. By the end of this module, students will understand the basic concepts of Python and be able to write simple Python programs",
-  "module_number": 1,
-  "created_at": "2026-11-25T05:33:33.744330Z",
-  "updated_at": "2026-11-25T05:33:33.744382Z",
+  "id": 2,
+  "lessons": [],
+  "title": "Object-Oriented Programming in Python",
+  "description": "Topics include classes, objects, constructors, the __init__() method, instance variables, methods, inheritance, polymorphism, encapsulation, and abstraction. Students will practise creating classes and objects and implementing OOP concepts through practical Python programs.",
+  "module_number": 2,
+  "created_at": "2026-11-25T05:36:53.804137Z",
+  "updated_at": "2026-11-25T05:36:53.804201Z",
   "course": 1
 }
 
@@ -197,5 +200,77 @@ Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
 #api call for delete lesson
 ###
 DELETE http://127.0.0.1:8000/lessons/2/delete/
+Accept: application/json
+Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
+
+#===============enrollment endpoints==============
+#api call for create enrollment
+###
+POST http://127.0.0.1:8000/enrollments/course/1/enroll/
+Content-Type: application/json
+Authorization:Token 6a17f9c09172dd2811d79006e275c7d2a2d962c3
+
+#api call for list enrollments
+###
+GET http://127.0.0.1:8000/enrollments/enrolls/
+Accept: application/json
+Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
+
+#api call for retrieve enrollment
+###
+GET http://127.0.0.1:8000/enrollments/1/
+Accept: application/json
+Authorization: Token 6a17f9c09172dd2811d79006e275c7d2a2d962c3
+
+#api call for delete enrollment
+###
+DELETE http://127.0.0.1:8000/enrollments/1/delete/
+Accept: application/json
+Authorization: Token 6a17f9c09172dd2811d79006e275c7d2a2d962c3
+
+
+#==============Review Endpoints=============================
+#api call or create review
+###
+POST http://127.0.0.1:8000/reviews/course/1/review/
+Content-Type: application/json
+Authorization: Token 6a17f9c09172dd2811d79006e275c7d2a2d962c3
+
+
+{
+    "rating": 5,
+    "feedback": "Excellent course!"
+}
+
+#api call for list all reviews
+###
+GET http://127.0.0.1:8000/reviews/all/
+Accept: application/json
+Authorization: Token 6a17f9c09172dd2811d79006e275c7d2a2d962c3
+
+#api call for retrieve specific review
+###
+GET http://127.0.0.1:8000/reviews/1/
+Accept: application/json
+Authorization: Token 6a17f9c09172dd2811d79006e275c7d2a2d962c3
+
+#api call for update review
+###
+PUT http://127.0.0.1:8000/reviews/1/update/
+Content-Type: application/json
+Authorization: Token 6a17f9c09172dd2811d79006e275c7d2a2d962c3
+
+{
+  "id": 1,
+  "rating": 5,
+  "feedback": "Amazing course!",
+  "created_at": "2026-12-08T20:04:48.474167Z",
+  "student": 1,
+  "course": 1
+}
+
+#api call for delete review
+###
+DELETE http://127.0.0.1:8000/reviews/1/delete/
 Accept: application/json
 Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0

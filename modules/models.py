@@ -22,11 +22,14 @@ class Module(models.Model):
 
     def save(self, *args, **kwargs):
 
-        last_module_object = Module.objects.filter(course=self.course).last()
+        if self.pk is None:
 
-        if last_module_object:
-            self.module_number = last_module_object.module_number + 1
-        else:
-            self.module_number = 1
+            last_module_object = Module.objects.filter(course=self.course).last()
+
+            if last_module_object:
+                self.module_number = last_module_object.module_number + 1
+            else:
+                self.module_number = 1
 
         return super().save(*args, **kwargs)
+
