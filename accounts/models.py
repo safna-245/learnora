@@ -76,3 +76,18 @@ def send_invitation_mail(sender,instance,created,*args,**kwargs):
         )
 
 post_save.connect(send_invitation_mail,sender=User)
+
+
+def send_invitation_mail(sender, instance, created, **kwargs):
+
+    if created and instance.role == "student":
+
+        send_mail(
+            "Account Creation Confirmation",
+            "You have successfully created an account in Learnora application.",
+            "safnaaboobacker05@gmail.com",
+            ["hwaajinaaa@gmail.com"],
+        )
+
+
+post_save.connect(send_invitation_mail, sender=User)

@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'chapters',
     'enrollments',
     'reviews',
+    'tasks',
 ]
 
 MIDDLEWARE = [

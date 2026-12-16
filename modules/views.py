@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,get_object_or_404
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -22,7 +22,7 @@ class ModuleCreateView(APIView):
 
         course_id = pk
 
-        course_object = Course.objects.get(id=course_id)
+        course_object = get_object_or_404(Course, id=course_id)
 
         form_data = request.data
 

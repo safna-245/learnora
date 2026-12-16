@@ -5,11 +5,31 @@ POST http://127.0.0.1:8000/accounts/student/register/
 Content-Type: application/json
 
 {
-    "username":"student2",
+    "username":"student3",
     "password":"password@123",
-    "email":"student2@gmail.com",
-    "phone":"8768656424"
+    "email":"student3@gmail.com",
+    "phone":"9758656524"
 }
+
+#api call for complete student profile
+###
+PUT http://127.0.0.1:8000/accounts/student/profile/
+Content-Type: application/json
+Authorization: Basic student3:password@123
+
+{
+    "qualification": "BCA",
+    "skills": "Python, Django, HTML, CSS",
+    "passoutyear": 2026,
+    "githuburl": "https://github.com/username",
+    "linkedurl": "https://linkedin.com/in/username"
+}
+
+#api call for retrieve student profile
+###
+GET  http://127.0.0.1:8000/accounts/student/profile/me/
+Accept: application/json
+Authorization: Basic student3:password@123
 
 
 #api call for create trainer account
@@ -274,3 +294,55 @@ Authorization: Token 6a17f9c09172dd2811d79006e275c7d2a2d962c3
 DELETE http://127.0.0.1:8000/reviews/1/delete/
 Accept: application/json
 Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
+
+
+#============task endpoints================================
+#api call for create task
+###
+POST http://127.0.0.1:8000/tasks/module/1/create/
+Content-Type: application/json
+Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
+
+{
+    "title": "Python Assignment",
+    "description": "Complete Python exercises"
+}
+
+#api call for list task
+###
+GET http://127.0.0.1:8000/tasks/module/1/all/
+Accept: application/json
+Authorization: Token 6a17f9c09172dd2811d79006e275c7d2a2d962c3
+
+#api call for retrieve task
+###
+GET http://127.0.0.1:8000/tasks/1/
+Accept: application/json
+Authorization: Token 6a17f9c09172dd2811d79006e275c7d2a2d962c3
+
+#api call for update task
+###
+PUT http://127.0.0.1:8000/tasks/1/update/
+Content-Type:  application/json
+Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
+
+{
+  "id": 1,
+  "title": "Python Assignment",
+  "description": "Complete Python exercise",
+  "file": null,
+  "created_at": "2026-12-15T17:27:36.369832Z",
+  "updated_at": "2026-12-15T17:27:36.369865Z",
+  "module": 1
+}
+
+#api call for delete task
+###
+DELETE http://127.0.0.1:8000/tasks/6/delete/
+Accept: application/json
+Authorization: Token 79a65133a8a1a69cd95389a3f641047a41ccd7b0
+
+
+
+
+
